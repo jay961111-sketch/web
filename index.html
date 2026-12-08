@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>小云麵館 Xiao Yun Noodles | 平價美味・輕鬆自在</title>
+  <style>
+    /* ==========================================
+       1. 全局變數與基礎樣式
+       ========================================== */
+    :root {
+      --bg-cream: #FDFBF7;
+      --primary-wood: #6F4E37;
+      --primary-wood-hover: #563B28;
+      --sky-blue: #E6F0FA;
+      --sky-blue-accent: #4A90E2;
+      --text-dark: #333333;
+      --text-muted: #666666;
+      --card-bg: #FFFFFF;
+      --shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Microsoft JhengHei", sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-cream);
+      color: var(--text-dark);
+      line-height: 1.6;
+      padding-bottom: 70px;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* ==========================================
+       2. 導覽列 Header
+       ========================================== */
+    header {
+      background-color: var(--card-bg);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 1.5rem;
+      position: relative;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: var(--primary-wood);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo-tag {
+      font-size: 0.8rem;
+      background-color: var(--sky-blue);
+      color: var(--sky-blue-accent);
+      padding: 0.2rem 0.6rem;
+      border-radius: 12px;
+      font-weight: normal;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .nav-links a:hover {
+      color: var(--sky-blue-accent);
+    }
+
+    .btn-book {
+      background-color: var(--primary-wood);
+      color: #fff;
+      padding: 0.5rem 1.2rem;
+      border-radius: 20px;
+      transition: background 0.3s;
+      cursor: pointer;
+      border: none;
+      font-size: 0.95rem;
+    }
+
+    .btn-book:hover {
+      background-color: var(--primary-wood-hover);
+    }
+
+    .hamburger {
+      display: none;
+      font-size: 1.8rem;
+      background: none;
+      border: none;
+      color: var(--primary-wood);
+      cursor: pointer;
+    }
+
+    /* ==========================================
+       3. 首頁 Hero 區塊與圖片
+       ========================================== */
+    .hero {
+      text-align: center;
+      padding: 3.5rem 1.5rem;
+      background: linear-gradient(180deg, #FDFBF7 0%, #F5EFE6 100%);
+    }
+
+    .hero-content {
+      max-width: 850px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      color: var(--primary-wood);
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto 1.5rem auto;
+    }
+
+    .hero-img-box {
+      margin-top: 2rem;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      max-height: 420px;
+    }
+
+    .hero-img-box img {
+      width: 100%;
+      height: 420px;
+      object-fit: cover;
+    }
+
+    /* ==========================================
+       4. 通用區塊與品牌故事
+       ========================================== */
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 1.8rem;
+      color: var(--primary-wood);
+      margin-bottom: 2rem;
+      position: relative;
+    }
+
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 3px;
+      background-color: var(--sky-blue-accent);
+      margin: 0.5rem auto 0 auto;
+      border-radius: 2px;
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: center;
+      background-color: var(--card-bg);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .story-img-box {
+      height: 100%;
+      min-height: 280px;
+    }
+
+    .story-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .story-content {
+      padding: 2.5rem 2rem;
+    }
+
+    .story-content p {
+      color: var(--text-dark);
+      font-size: 1.05rem;
+      line-height: 1.8;
+    }
+
+    /* ==========================================
+       5. 菜單 Tabs 與購物點餐試算器
+       ========================================== */
+    .menu-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 0.8rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background-color: var(--card-bg);
+      border: 2px solid var(--sky-blue);
+      color: var(--text-dark);
+      padding: 0.5rem 1.2rem;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.3s;
+    }
+
+    .tab-btn.active, .tab-btn:hover {
+      background-color: var(--sky-blue-accent);
+      color: #fff;
+      border-color: var(--sky-blue-accent);
+    }
+
+    .menu-layout {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 2rem;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .menu-category {
+      background-color: var(--card-bg);
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .category-title {
+      font-size: 1.3rem;
+      color: var(--primary-wood);
+      border-bottom: 2px solid var(--sky-blue);
+      padding-bottom: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.6rem 0;
+      border-bottom: 1px dashed #E0E0E0;
+    }
+
+    .menu-item:last-child {
+      border-bottom: none;
+    }
+
+    .menu-price {
+      font-weight: bold;
+      color: var(--primary-wood);
+    }
+
+    .add-btn {
+      background-color: var(--sky-blue);
+      color: var(--sky-blue-accent);
+      border: none;
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-left: 0.5rem;
+      transition: 0.2s;
+    }
+
+    .add-btn:hover {
+      background-color: var(--sky-blue-accent);
+      color: #fff;
+    }
+
+    .order-calculator {
+      background-color: var(--card-bg);
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 90px;
+      height: fit-content;
+    }
+
+    .order-calculator h3 {
+      color: var(--primary-wood);
+      margin-bottom: 1rem;
+      border-bottom: 2px solid var(--sky-blue);
+      padding-bottom: 0.5rem;
+    }
+
+    .cart-list {
+      list-style: none;
+      max-height: 200px;
+      overflow-y: auto;
+      margin-bottom: 1rem;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.4rem 0;
+      font-size: 0.95rem;
+      border-bottom: 1px dotted #ccc;
+    }
+
+    .total-price-box {
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: var(--primary-wood);
+      display: flex;
+      justify-content: space-between;
+      margin-top: 1rem;
+      padding-top: 0.5rem;
+      border-top: 2px solid var(--primary-wood);
+    }
+
+    .btn-reset {
+      width: 100%;
+      background-color: #E0E0E0;
+      color: #333;
+      border: none;
+      padding: 0.5rem;
+      border-radius: 8px;
+      margin-top: 1rem;
+      cursor: pointer;
+    }
+
+    /* ==========================================
+       6. 設施與特色活動 (帶圖片)
+       ========================================== */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      text-align: center;
+    }
+
+    .feature-card {
+      background-color: var(--card-bg);
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .feature-icon {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .events-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .event-card {
+      background-color: var(--card-bg);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .event-card-img {
+      height: 200px;
+      width: 100%;
+      object-fit: cover;
+    }
+
+    .event-body {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      border-left: 4px solid var(--sky-blue-accent);
+    }
+
+    .event-card h3 {
+      color: var(--primary-wood);
+      margin-bottom: 0.5rem;
+    }
+
+    .btn-apply {
+      margin-top: 1rem;
+      background-color: var(--sky-blue-accent);
+      color: #fff;
+      border: none;
+      padding: 0.6rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    /* ==========================================
+       7. 門市資訊與 Google 地圖
+       ========================================== */
+    .info-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      background-color: var(--card-bg);
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .info-card {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .info-group h3 {
+      color: var(--primary-wood);
+      margin-bottom: 0.5rem;
+      font-size: 1.2rem;
+    }
+
+    .btn-map-nav {
+      display: inline-block;
+      margin-top: 1rem;
+      background-color: var(--sky-blue-accent);
+      color: #ffffff;
+      padding: 0.6rem 1.2rem;
+      border-radius: 20px;
+      font-size: 0.95rem;
+      font-weight: bold;
+      text-decoration: none;
+      transition: background-color 0.3s;
+    }
+
+    .btn-map-nav:hover {
+      background-color: #357ABD;
+    }
+
+    .map-box {
+      width: 100%;
+      min-height: 320px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: inset 0 0 5px rgba(0,0,0,0.1);
+    }
+
+    /* ==========================================
+       8. 體驗課 Modal 彈窗與 Footer
+       ========================================== */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #fff;
+      padding: 2rem;
+      border-radius: 12px;
+      max-width: 450px;
+      width: 90%;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1.2rem;
+      font-size: 1.5rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.4rem;
+      font-weight: 500;
+    }
+
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 0.6rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    footer {
+      background-color: var(--primary-wood);
+      color: #fff;
+      text-align: center;
+      padding: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    /* ==========================================
+       9. 手機端 RWD 深度優化 (Mobile Responsive)
+       ========================================== */
+    .mobile-bottom-bar {
+      display: none;
+    }
+
+    @media (max-width: 850px) {
+      section {
+        padding: 2.5rem 1rem;
+      }
+
+      .story-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .story-img-box {
+        height: 220px;
+      }
+
+      .menu-layout, .info-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .hamburger {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        background-color: var(--card-bg);
+        padding: 1rem 0;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .menu-tabs {
+        justify-content: flex-start;
+        overflow-x: auto;
+        white-space: nowrap;
+        padding-bottom: 0.5rem;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .tab-btn {
+        flex: 0 0 auto;
+        font-size: 0.9rem;
+      }
+
+      .add-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 1.2rem;
+      }
+
+      .map-box {
+        height: 280px;
+      }
+
+      .mobile-bottom-bar {
+        display: flex;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 60px;
+        background-color: var(--card-bg);
+        box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+        z-index: 100;
+      }
+
+      .mobile-bar-btn {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        font-size: 0.8rem;
+        color: var(--primary-wood);
+        text-decoration: none;
+        border-right: 1px solid #E0E0E0;
+        background: none;
+        border-top: none;
+        border-bottom: none;
+        cursor: pointer;
+      }
+
+      .mobile-bar-btn:last-child {
+        border-right: none;
+      }
+
+      .mobile-bar-btn .icon {
+        font-size: 1.2rem;
+        margin-bottom: 2px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 導覽列 Header -->
+  <header>
+    <div class="nav-container">
+      <div class="logo">
+        小云麵館 <span class="logo-tag">Xiao Yun</span>
+      </div>
+      <button class="hamburger" id="hamburgerBtn" aria-label="切換選單">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#story">品牌故事</a></li>
+        <li><a href="#menu">美味菜單</a></li>
+        <li><a href="#rules">用餐須知</a></li>
+        <li><a href="#events">特色活動</a></li>
+        <li><a href="#info">門市資訊</a></li>
+        <li><button class="btn-book" onclick="triggerCallBooking()">平日電話預約</button></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero 主視覺區與招牌美食照 -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>平價美味・輕鬆自在</h1>
+      <p>提供溫暖安心的麵食，讓您在忙碌的生活中，享受如雲朵般舒心放鬆的用餐時光。</p>
+      <a href="#menu" class="btn-book" style="background-color: var(--sky-blue-accent); text-decoration: none;">瀏覽完整菜單與點餐試算</a>
+      <div class="hero-img-box">
+        <img src="images/beef_noodle_bowl.png" alt="招牌小云牛肉麵">
+      </div>
+    </div>
+  </section>
+
+  <!-- 品牌故事與門市環境照 -->
+  <section id="story">
+    <h2 class="section-title">品牌故事</h2>
+    <div class="story-grid">
+      <div class="story-img-box">
+        <img src="images/store_interior.png" alt="小云麵館溫馨用餐環境">
+      </div>
+      <div class="story-content">
+        <p>現代生活忙碌，我們希望創立「小云麵館」，提供平價、美味又方便的麵食，讓顧客能輕鬆享用。</p>
+        <br>
+        <p>「小云」中的<strong>「云」象徵雲朵與自在</strong>，<strong>「小」代表親切</strong>，希望帶給每位附近的居民與學生顧客溫暖、放鬆的用餐感受。我們堅持使用新鮮食材、用心製作，呈現優質的美味佳餚。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 美味菜單與點餐試算 -->
+  <section id="menu">
+    <h2 class="section-title">美味菜單</h2>
+    
+    <!-- 分類 Tab 篩選 -->
+    <div class="menu-tabs">
+      <button class="tab-btn active" data-category="all">全部餐點</button>
+      <button class="tab-btn" data-category="noodles">特色麵食</button>
+      <button class="tab-btn" data-category="side">特色小菜</button>
+      <button class="tab-btn" data-category="drinks">清涼飲品</button>
+    </div>
+
+    <div class="menu-layout">
+      <!-- 左側：菜單卡片區 -->
+      <div class="menu-grid">
+        <!-- 麵食主餐 -->
+        <div class="menu-category" data-cat="noodles">
+          <h3 class="category-title">🍜 特色麵食</h3>
+          <div class="menu-item"><span>招牌小云牛肉麵</span><div><span class="menu-price">$150</span><button class="add-btn" onclick="addToCart('招牌小云牛肉麵', 150)">+</button></div></div>
+          <div class="menu-item"><span>紅燒牛肉麵</span><div><span class="menu-price">$140</span><button class="add-btn" onclick="addToCart('紅燒牛肉麵', 140)">+</button></div></div>
+          <div class="menu-item"><span>香濃豚骨拉麵</span><div><span class="menu-price">$130</span><button class="add-btn" onclick="addToCart('香濃豚骨拉麵', 130)">+</button></div></div>
+          <div class="menu-item"><span>香辣雞肉麵</span><div><span class="menu-price">$120</span><button class="add-btn" onclick="addToCart('香辣雞肉麵', 120)">+</button></div></div>
+          <div class="menu-item"><span>乾拌肉燥麵</span><div><span class="menu-price">$90</span><button class="add-btn" onclick="addToCart('乾拌肉燥麵', 90)">+</button></div></div>
+          <div class="menu-item"><span>麻醬拌麵</span><div><span class="menu-price">$85</span><button class="add-btn" onclick="addToCart('麻醬拌麵', 85)">+</button></div></div>
+        </div>
+
+        <!-- 精選小菜 -->
+        <div class="menu-category" data-cat="side">
+          <h3 class="category-title">🥟 特色小菜</h3>
+          <div class="menu-item"><span>鍋貼</span><div><span class="menu-price">$60</span><button class="add-btn" onclick="addToCart('鍋貼', 60)">+</button></div></div>
+          <div class="menu-item"><span>滷味拼盤</span><div><span class="menu-price">$70</span><button class="add-btn" onclick="addToCart('滷味拼盤', 70)">+</button></div></div>
+          <div class="menu-item"><span>滷蛋</span><div><span class="menu-price">$20</span><button class="add-btn" onclick="addToCart('滷蛋', 20)">+</button></div></div>
+          <div class="menu-item"><span>涼拌小黃瓜</span><div><span class="menu-price">$40</span><button class="add-btn" onclick="addToCart('涼拌小黃瓜', 40)">+</button></div></div>
+        </div>
+
+        <!-- 清涼飲品 -->
+        <div class="menu-category" data-cat="drinks">
+          <h3 class="category-title">🥤 清涼飲品</h3>
+          <div class="menu-item"><span>冬瓜茶</span><div><span class="menu-price">$30</span><button class="add-btn" onclick="addToCart('冬瓜茶', 30)">+</button></div></div>
+          <div class="menu-item"><span>綠茶</span><div><span class="menu-price">$30</span><button class="add-btn" onclick="addToCart('綠茶', 30)">+</button></div></div>
+          <div class="menu-item"><span>可樂</span><div><span class="menu-price">$35</span><button class="add-btn" onclick="addToCart('可樂', 35)">+</button></div></div>
+          <div class="menu-item"><span>檸檬紅茶</span><div><span class="menu-price">$40</span><button class="add-btn" onclick="addToCart('檸檬紅茶', 40)">+</button></div></div>
+        </div>
+      </div>
+
+      <!-- 右側：點餐金額試算器 -->
+      <div class="order-calculator">
+        <h3>🛒 消費試算小工具</h3>
+        <ul class="cart-list" id="cartList">
+          <li style="color: var(--text-muted); font-size: 0.9rem;">尚未選購餐點，點擊菜單上的「+」開始試算。</li>
+        </ul>
+        <div class="total-price-box">
+          <span>預估總計：</span>
+          <span id="totalPrice">$0</span>
+        </div>
+        <button class="btn-reset" onclick="resetCart()">清空試算</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 用餐規範與空間設施 -->
+  <section id="rules">
+    <h2 class="section-title">空間與內用須知</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🪑</div>
+        <h3>舒適座位</h3>
+        <p>室內 24 席 / 戶外 10 席</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📶</div>
+        <h3>貼心設施</h3>
+        <p>內用提供 Wi-Fi 與充電插座</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🐾</div>
+        <h3>友善環境</h3>
+        <p>寵物僅限戶外座位區</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⏱️</div>
+        <h3>用餐時間</h3>
+        <p>平日不限時<br>週末每組限時 2 小時</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 特色活動 -->
+  <section id="events">
+    <h2 class="section-title">社群與特色活動</h2>
+    <div class="events-container">
+      <div class="event-card">
+        <img src="images/noodle_workshop.png" alt="手作麵條體驗課" class="event-card-img">
+        <div class="event-body">
+          <div>
+            <h3>🍜 手作麵條體驗課</h3>
+            <p><strong>頻率：</strong>每月舉辦兩次（需提前報名）</p>
+            <p><strong>費用：</strong>每人 $450 元（每班小班制精緻限 8 人）</p>
+            <p style="margin-top: 0.5rem;">親手體驗揉麵與製作獨一無二的美味麵條！</p>
+          </div>
+          <button class="btn-apply" onclick="openModal()">線上預約報名</button>
+        </div>
+      </div>
+      <div class="event-card">
+        <div class="event-body">
+          <div>
+            <h3>🥬 在地小農市集</h3>
+            <p><strong>時間：</strong>每月第二個週六 10:00–14:00</p>
+            <p><strong>地點：</strong>小云麵館 店門口</p>
+            <p style="margin-top: 0.5rem;">嚴選在地優質特色農產品與在地風味小吃。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 門市資訊與 Google 地圖 -->
+  <section id="info">
+    <h2 class="section-title">門市資訊與交通</h2>
+    <div class="info-layout">
+      <div class="info-card">
+        <div class="info-group">
+          <h3>📍 門市位置與聯絡</h3>
+          <p><strong>地址：</strong>台中市西屯區雲朵路 88 號</p>
+          <p><strong>電話：</strong>04-0000-1234</p>
+          <p><strong>Instagram：</strong>@xiaoyun_noodles</p>
+          <p><strong>訂位說明：</strong>平日可電話訂位，週末採現場候位</p>
+          <a href="https://www.google.com/maps/search/?api=1&query=台中市西屯區雲朵路88號" 
+             target="_blank" 
+             rel="noopener noreferrer" 
+             class="btn-map-nav">
+            🗺️ 開啟 Google 地圖導航
+          </a>
+        </div>
+
+        <div class="info-group">
+          <h3>⏰ 營業時間 & 交通</h3>
+          <p><strong>營業時間：</strong>週二至週日 11:00–20:30（週一公休）</p>
+          <p><strong>公車資訊：</strong>距離最近公車站步行約 5 分鐘</p>
+          <p><strong>停車資訊：</strong>附近設有收費停車場，建議搭乘大眾運輸</p>
+          <p><strong>支付方式：</strong>提供現金、刷卡及行動支付</p>
+        </div>
+      </div>
+
+      <div class="map-box">
+        <iframe 
+          title="小云麵館 Google 地圖"
+          src="https://maps.google.com/maps?q=台中市西屯區雲朵路88號&t=&z=15&ie=UTF8&iwloc=&output=embed" 
+          width="100%" 
+          height="100%" 
+          style="border:0;" 
+          allowfullscreen="" 
+          loading="lazy" 
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- 體驗課報名 Modal 視窗 -->
+  <div class="modal-overlay" id="workshopModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal()">×</button>
+      <h3 style="color: var(--primary-wood); margin-bottom: 1rem;">預約手作麵條體驗課</h3>
+      <form id="workshopForm" onsubmit="handleFormSubmit(event)">
+        <div class="form-group">
+          <label for="name">姓名：</label>
+          <input type="text" id="name" required placeholder="請輸入姓名">
+        </div>
+        <div class="form-group">
+          <label for="phone">聯絡電話：</label>
+          <input type="tel" id="phone" required placeholder="0912-345-678">
+        </div>
+        <div class="form-group">
+          <label for="people">報名人數（每班限 8 人）：</label>
+          <select id="people">
+            <option value="1">1 人 ($450)</option>
+            <option value="2">2 人 ($900)</option>
+            <option value="3">3 人 ($1350)</option>
+            <option value="4">4 人 ($1800)</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-book" style="width: 100%;">送出報名申請</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 手機版常駐快捷列 -->
+  <div class="mobile-bottom-bar">
+    <a href="tel:0400001234" class="mobile-bar-btn">
+      <span class="icon">📞</span>
+      <span>平日預約</span>
+    </a>
+    <a href="#menu" class="mobile-bar-btn">
+      <span class="icon">🍜</span>
+      <span>瀏覽菜單</span>
+    </a>
+    <a href="https://www.google.com/maps/search/?api=1&query=台中市西屯區雲朵路88號" target="_blank" rel="noopener noreferrer" class="mobile-bar-btn">
+      <span class="icon">🗺️</span>
+      <span>開啟導航</span>
+    </a>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 小云麵館 Xiao Yun Noodles. All Rights Reserved.</p>
+  </footer>
+
+  <!-- JavaScript 互動功能邏輯 -->
+  <script>
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+    const navLinks = document.getElementById('navLinks');
+
+    hamburgerBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const menuCategories = document.querySelectorAll('.menu-category');
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const category = btn.getAttribute('data-category');
+
+        menuCategories.forEach(cat => {
+          if (category === 'all' || cat.getAttribute('data-cat') === category) {
+            cat.style.display = 'block';
+          } else {
+            cat.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    let cart = [];
+    const cartList = document.getElementById('cartList');
+    const totalPriceEl = document.getElementById('totalPrice');
+
+    function addToCart(itemName, price) {
+      const existingItem = cart.find(item => item.name === itemName);
+      if (existingItem) {
+        existingItem.count += 1;
+      } else {
+        cart.push({ name: itemName, price: price, count: 1 });
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      if (cart.length === 0) {
+        cartList.innerHTML = '<li style="color: var(--text-muted); font-size: 0.9rem;">尚未選購餐點，點擊菜單上的「+」開始試算。</li>';
+        totalPriceEl.textContent = '$0';
+        return;
+      }
+
+      cartList.innerHTML = '';
+      let total = 0;
+
+      cart.forEach(item => {
+        const itemTotal = item.price * item.count;
+        total += itemTotal;
+
+        const li = document.createElement('li');
+        li.className = 'cart-item';
+        li.innerHTML = `<span>${item.name} x ${item.count}</span><span>$${itemTotal}</span>`;
+        cartList.appendChild(li);
+      });
+
+      totalPriceEl.textContent = `$${total}`;
+    }
+
+    function resetCart() {
+      cart = [];
+      updateCartUI();
+    }
+
+    function triggerCallBooking() {
+      alert('【小云麵館預約提示】\n平日提供電話訂位服務：04-0000-1234\n週末採現場候位，歡迎蒞臨！');
+    }
+
+    const workshopModal = document.getElementById('workshopModal');
+
+    function openModal() {
+      workshopModal.classList.add('active');
+    }
+
+    function closeModal() {
+      workshopModal.classList.remove('active');
+    }
+
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const count = document.getElementById('people').value;
+      const totalCost = count * 450;
+      alert(`感謝 ${name} 的預約！\n您已成功預約手作麵條體驗課 ${count} 位（預估費用：$${totalCost}）。\n我們將於營業時間內打電話與您確認細節！`);
+      closeModal();
+      document.getElementById('workshopForm').reset();
+    }
+  </script>
+</body>
+</html>
